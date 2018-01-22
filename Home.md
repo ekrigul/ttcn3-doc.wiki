@@ -58,3 +58,17 @@ During the execution process these code parts above will be used in the followin
 * Test case is evaluated: pass/fail/inconc/error
 * Unmap resources (automatic) - disconnect the outside world
 
+## Module 
+
+Module is the main part of the ttcn3 file: one file => one module. Modules can be imported into each other.
+
+```javascript
+module MyFirstTest                  // define a module: MyFirstTest
+{
+    import from OtherModule all;    // Import other module's definition
+}
+```
+
+Your file should be named as: <code>MyFirstTest.ttcn3</code>
+
+
