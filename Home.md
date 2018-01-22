@@ -60,15 +60,58 @@ During the execution process these code parts above will be used in the followin
 
 ## Module 
 
-Module is the main part of the ttcn3 file: one file => one module. Modules can be imported into each other.
+Module is the main part of the ttcn3 file: one file => one module. 
 
-```javascript
+```
 module MyFirstTest                  // define a module: MyFirstTest
 {
     import from OtherModule all;    // Import other module's definition
 }
 ```
-
 Your file should be named as: <code>MyFirstTest.ttcn3</code>
 
+## Component
+
+Components are high level configuration entities: definition of the implemented test case's environment. </p>
+
+```
+type component testComponent        // define a new type of component: testComponent
+{
+    port SpecialPort testPort;      // define a port for this component, port type: SpecialPort
+}
+```
+
+## Testcase
+
+Testcase implements the test case itself:
+
+```
+testcase TC1()                              // definition of a test case: TC1
+runs on testComponent                       // TC1 uses testComponent setups
+{
+    map(mtc:testPort, system:testPort);     // mapping MTC's port to System's port
+    
+    /*
+        definition of the input and output messages should be here: msg_in, msg_out
+    */    
+
+    testPort.send(msg_out);                 // send out msg_out message
+    alt                                     // possible test outputs, alternatives
+    {
+        [] testPort.receive -> value msg_in     // capture incoming message and store it in msg_in
+        {
+            // evaluate the incoming message (will be discussed later)
+            // set the verdict of test case
+            setverdict(pass);                   
+        }
+        /*
+        ...
+        []  Other alternatives
+        {
+        
+        }
+        ...
+        */
+    }    
+}
 
