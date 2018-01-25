@@ -114,12 +114,13 @@ runs on testComponent                       // TC1 uses testComponent setups
         */
     }    
 }
+```
 
 ## Control
 
 In control part you can list your test cases.    
 
-```
+```ttcn
 control {
     execute (TC1());        // executes TC1 testcase
 }
