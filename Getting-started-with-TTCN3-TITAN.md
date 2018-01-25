@@ -128,6 +128,8 @@ control {
 
 ## Configuration file
 
+Configuration file is a simple textfile (<code>*.cfg</code>) with various test parameters. Is should be added as a parameter of the compiled test binary. 
+
 ```
 [MODULE_PARAMETERS]
 ...
