@@ -72,7 +72,7 @@ Your file should be named as: <code>MyFirstTest.ttcn3</code>
 
 ## Component
 
-Components are high level configuration entities: definition of the implemented test case's environment. </p>
+Components are high level configuration entities: definition of the implemented test case's environment. 
 
 ```
 type component testComponent        // define a new type of component: testComponent
@@ -83,7 +83,7 @@ type component testComponent        // define a new type of component: testCompo
 
 ## Testcase
 
-Testcase implements the test case itself:
+Test case executes and evaluates the test itself.
 
 ```
 testcase TC1()                              // definition of a test case: TC1
@@ -115,3 +115,28 @@ runs on testComponent                       // TC1 uses testComponent setups
     }    
 }
 
+## Control
+
+In control part you can list your test cases.    
+
+```
+control {
+    execute (TC1());        // executes TC1 testcase
+}
+```
+
+##Configuration file
+
+```
+[MODULE_PARAMETERS]
+...
+    
+[LOGGING]                   // Various parameters of logging
+LogFile := "logs/%e.%h-%r.%s"
+FileMask := LOG_ALL | DEBUG | MATCHING
+ConsoleMask := LOG_ALL | ERROR | WARNING | TESTCASE | STATISTICS | PORTEVENT
+LogSourceInfo := No
+AppendFile := No
+TimeStampFormat := DateTime
+...    
+```
