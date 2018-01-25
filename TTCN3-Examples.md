@@ -5,7 +5,7 @@ In the following example the standard input and output is used as an artificial 
 2. expecting a response message from standard input (this will be the system’s response)
 3. evaluating the response message and set verdict</li>
 
-<h2>Prerequisites</h2>    
+## Prerequisites
 
 1. Please install TITAN first. You can find the installation guide in the <a href="https://www.eclipse.org/downloads/download.php?file=/titan/TitanDocuments_6_2_0.zip" target="new">TITAN documentation package</a>.
 
@@ -34,7 +34,7 @@ In the following example the standard input and output is used as an artificial 
 > ln -s ../src/titan.TestPorts.STDINOUTmsg/src/STDINOUTmsg_PT.cc
 ```
 
-# Testfile
+## Testfile
 
 Now, you can start your favoured text editor and create you first TTCN3 files with the following content:
 
@@ -79,7 +79,7 @@ Save the file as <code>StdTest.ttcn</code> to your <code>src</code> folder and c
 > ln -s ../src/StdTest.ttcn
 ```
 
-# Building
+## Building
 
 First generate the <code>Makefile</code> with TITAN (-s: single mode, -e name of the binary, -f overwrite existing MakeFile)
 
