@@ -160,3 +160,172 @@ First, define these limited length octetstrings:
 type octetstring oct2 with  { variant "FIELDLENGTH(2)" };   // 2 length octetstring
 type octetstring oct6 with  { variant "FIELDLENGTH(6)" };   // 6 lenght octetstring
 ```
+With _variant_ field we can define the encoded variable's different properties, e.g. how to encode each field to bits. 
+
+Define an alias to oct6 as MACAddress for easier reading:
+```ttcn
+type oct6 MACAddress;       // alias to oct6
+```
+Define the structure itself
+```ttcn
+type record EthernetHeader {
+    MACAddress  destination,
+    MACAddress  source,
+    oct2        etherType
+} with { variant "" };
+```
+Based on the definition above TTCN3 will generates the conversion functions automatically if you create their declaration:
+```ttcn
+external function encEthH (in EthernetHeader header) return octetstring
+with { extension "prototype(convert) encode(RAW)" }
+
+external function decEthH (in octetstring octets) return EthernetHeader
+with { extension "prototype(convert) decode(RAW)" }
+```
+
+Put everything together and check the encoded results with the following a simple TTCN3 code:
+```ttcn
+module test
+{
+    type octetstring oct2 with  { variant "FIELDLENGTH(2)" };
+    type octetstring oct6 with  { variant "FIELDLENGTH(6)" };
+
+    type oct6 MACAddress;
+
+    type record EthernetHeader {
+        MACAddress  destination,
+        MACAddress  source,
+        oct2        etherType
+    } with { variant " " };
+
+    external function encEthH (in EthernetHeader header) return octetstring
+    with { extension "prototype(convert) encode(RAW)" }
+
+    external function decEthH (in octetstring octets) return EthernetHeader
+    with { extension "prototype(convert) decode(RAW)" }
+
+    control {
+        var EthernetHeader ethH := {
+            destination := '00010a002700'O,
+            source      := '000108000604'O,
+            etherType   := '0800'O
+        }
+
+        log("Ethernet header: ", ethH);
+        log("Encoded Ethernet header: ", encEthH(ethH));
+    }
+} with { encode "RAW" }    
+```
+
+Create a simple configuration file with the following content to see the log results also:
+```ttcn
+[LOGGING]
+ConsoleMask := USER 
+```
+### Make and run
+
+```bash
+> ./test test.cfg
+TTCN-3 Test Executor (single mode), version CRL 113 200/6 R2A
+Using configuration file: `test.cfg'
+Ethernet header: { destination := '00010A002700'O, source := '000108000604'O, etherType := '0800'O }
+Encoded Ethernet header: '00010A0027000001080006040800'O
+```
+    
+## Vlan and IP header
+    
+Let us consider more complex data structure like 802.1q vlan header and IP header. Define data structures and encoder/decoder functions as:    
+```ttcn
+// bitfields with different lenght    
+type integer bit1 with   { variant "FIELDLENGTH(1), BYTEORDER(last)"  };
+type integer bit2 with   { variant "FIELDLENGTH(2), BYTEORDER(last)" };
+type integer bit3 with   { variant "FIELDLENGTH(3), BYTEORDER(last)" };
+type integer bit4 with   { variant "FIELDLENGTH(4), BYTEORDER(last)" };
+type integer bit6 with   { variant "FIELDLENGTH(6), BYTEORDER(last)" };
+type integer bit8 with   { variant "FIELDLENGTH(8), BYTEORDER(last)" };
+type integer bit12 with  { variant "FIELDLENGTH(12), BYTEORDER(last)"  };
+type integer bit13 with  { variant "FIELDLENGTH(13), BYTEORDER(last)"  };
+type integer bit16 with  { variant "FIELDLENGTH(16), BYTEORDER(last)"  };
+
+// 4 lenght bit8 field for IPv4 address
+type record of bit8 IPv4Address with { variant "FIELDLENGTH(4), BYTEORDER(last)"  };
+
+// 802.1q header's Tag Control Information (TCI) part
+type record Tci
+{
+    bit3        pcp,
+    bit1        dei,
+    bit12       vid
+} with { variant "FIELDORDER(msb)" };
+
+// 802.1q header
+type record VlanHeader
+{
+    oct2    tpid,       // Tag Protocol Id: 0x8100 or 0x88a8
+    Tci     tci         // Tag Control Information
+} with { variant " " };
+
+// Encoder and decoder functions   
+external function encVlanH (in VlanHeader header) return octetstring
+with { extension "prototype(convert) encode(RAW)" }
+
+external function decVlanH (in octetstring octets) return VlanHeader
+with { extension "prototype(convert) decode(RAW)" }
+
+// IPv4 header
+type record IPv4Header {
+    bit4            version,
+    bit4            IHL,
+    bit6            DSCP,
+    bit2            ECN,
+    bit16           totalLength,
+    bit16           identification,
+    bit3            flags,
+    bit13           fragmentOffset,
+    bit8            timeToLive,
+    bit8            protocol,
+    bit16           checksum,
+    IPv4Address     source,
+    IPv4Address     destination
+} with { variant "FIELDORDER(msb)" };
+
+// Encoder and decoder functions    
+external function encIPv4H (in IPv4Header header) return octetstring
+with { extension "prototype(convert) encode(RAW)" }
+
+external function decIPv4H (in octetstring octets) return IPv4Header
+with { extension "prototype(convert) decode(RAW)" }
+```
+
+Adding some data to encode and decode:
+```ttcn
+control {
+   var VlanHeader vlanH := {
+        tpid := '8100'O,
+        tci := {
+            pcp := 5,
+            dei := 0,
+            vid := 100
+        }
+    }
+
+    log("VLAN header: ", vlanH);
+    log("Encoded VLAN header: ", encVlanH(vlanH));
+
+    log("Incomming IP header: ", "4500003c075b4000ff112e799f6bc575e00000fb");
+    log("Decoded IP header: ", decIPv4H('4500003c075b4000ff112e799f6bc575e00000fb'O));
+}
+```
+  
+### Make and run
+
+```bash
+> ./test test.cfg
+TTCN-3 Test Executor (single mode), version CRL 113 200/6 R2A
+Using configuration file: `test.cfg'
+VLAN header: { tpid := '8100'O, tci := { pcp := 5, dei := 0, vid := 100 } }
+Encoded VLAN header: '8100A064'O
+Incomming IP header: 450000280f444000800691f091fea0ed41d0e4df
+Decoded IP header: { version := 4, IHL := 5, DSCP := 0, ECN := 0, totalLength := 40, identification := 3908, flags := 2, fragmentOffset := 0, 
+timeToLive := 128, protocol := 6, checksum := 37360, source := { 145, 254, 160, 237 }, destination := { 65, 208, 228, 223 } }
+```
