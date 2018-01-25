@@ -125,7 +125,7 @@ control {
 }
 ```
 
-##Configuration file
+## Configuration file
 
 ```
 [MODULE_PARAMETERS]
