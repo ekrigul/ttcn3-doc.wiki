@@ -1,0 +1,1 @@
+# The most simple test with standard input/output
