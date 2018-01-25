@@ -143,3 +143,20 @@ Execution of control part in module StdTest finished.
 Verdict statistics: 0 none (0.00 %), 0 pass (0.00 %), 0 inconc (0.00 %), 1 fail (100.00 %), 0 error (0.00 %).
 Test execution summary: 1 test case was executed. Overall verdict: fail
 ```
+
+# The raw encoder
+
+One of the most powerful feature of the TTCN is the very flexible and easy to use encoder and decoder functionality. 
+
+## Ethernet header
+
+The Ethernet header has the following fields:
+* Destination MAC address, 6 octets
+* Source MAC address, 6 octets
+* Ethernet type, 2 octets
+
+First, define these limited length octetstrings:
+```ttcn
+type octetstring oct2 with  { variant "FIELDLENGTH(2)" };   // 2 length octetstring
+type octetstring oct6 with  { variant "FIELDLENGTH(6)" };   // 6 lenght octetstring
+```
