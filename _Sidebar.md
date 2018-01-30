@@ -2,4 +2,4 @@
 
 * [TTCN3 Basics](https://github.com/ekrigul/ttcn3-doc/wiki/TTCN3-basics)
 * [Simple TTCN3 Examples](https://github.com/ekrigul/ttcn3-doc/wiki/TTCN3-Examples)
-* References
+* [TTCN3 Reference](https://github.com/ekrigul/ttcn3-doc/wiki/TTCN3-Reference)
