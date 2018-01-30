@@ -1,5 +1,5 @@
-# TTCN3 Basics
+Getting started with TTCN3
 
-# Simple examples
-
-# References
+* TTCN3 Basics
+* Simple examples
+* References
