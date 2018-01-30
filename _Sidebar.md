@@ -1,5 +1,5 @@
-Getting started with TTCN3
+## Getting started with TTCN3
 
-* TTCN3 Basics
-* Simple examples
+* [TTCN3 Basics](https://github.com/ekrigul/ttcn3-doc/wiki/TTCN3-basics)
+* [Simple TTCN3 Examples](https://github.com/ekrigul/ttcn3-doc/wiki/TTCN3-Examples)
 * References
