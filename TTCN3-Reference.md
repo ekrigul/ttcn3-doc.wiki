@@ -41,7 +41,8 @@ var octetstring             o = '12f40034'O;    // octet string, octets can be: 
 var hexstring               h = '00ff'H;        // hextring
 ```
 
-#### operations
+> operations
+
 ```ttcn
 var charstring a := "AAA" & "BBB";      // concatenation: "AAABBB"
 var charstring b := substr(a, 0, 4);    // substring (string, start_index, length): "AAAB"
@@ -74,7 +75,7 @@ type record MsgHeader
 }
 ```
 
-#### operations
+> _operations_
 ```ttcn
 var MsgHeader header := {               // set record fields
     messageLength :=    12,
